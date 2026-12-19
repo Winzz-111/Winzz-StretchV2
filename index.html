@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winzz Stretch</title>
+<style>
+:root{--bg:#070000;--card:#140202;--line:#5a0a0a;--tx:#ffe9e0;--mut:#c0705f;--ac:#ff2a1a;--ac2:#ff8a00}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 120%,#7a0000 0%,#2a0000 35%,var(--bg) 70%) fixed;color:var(--tx);font-family:system-ui,sans-serif;padding:14px 14px 90px;max-width:560px;margin:auto;min-height:100vh}
+.flames{position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:0;display:flex;justify-content:space-around;align-items:flex-end;overflow:hidden}
+.flames i{width:9%;height:60px;background:radial-gradient(ellipse at 50% 100%,#ffd000 0%,var(--ac2) 35%,var(--ac) 60%,transparent 72%);border-radius:50% 50% 0 0;filter:blur(3px);transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}
+.flames i:nth-child(2n){animation-duration:.8s;height:80px}.flames i:nth-child(3n){animation-duration:1.4s;height:50px}
+@keyframes fl{from{transform:scaleY(.6) scaleX(.9);opacity:.7}to{transform:scaleY(1.15) scaleX(1.1);opacity:1}}
+.wrap{position:relative;z-index:1}
+.hero{text-align:center;padding:6px 0 2px}
+.hero svg{width:120px;filter:drop-shadow(0 0 14px #ff1a00)}
+h1{font-size:26px;margin:2px 0;font-style:italic;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 0 6px #ff2a1a,0 0 18px #ff1a00,0 0 34px #b00000;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 4px #ff2a1a,0 0 12px #b00000}to{text-shadow:0 0 8px #ff6a00,0 0 26px #ff1a00,0 0 46px #ff0000}}
+small,.mut{color:var(--mut)}
+.card{background:linear-gradient(160deg,#1c0303,#0d0101);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 0 14px #ff1a0033,inset 0 0 18px #00000099}
+.card h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--ac)}
+.card h2:before{content:"🔥 "}
+.row{display:flex;gap:8px}
+input{flex:1;background:#080000;border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px;font-family:monospace}
+input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 10px #ff1a0088}
+button{background:#250505;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700}
+button.p{background:linear-gradient(180deg,#ff3b1a,#a30000);color:#fff;flex:1;border-color:#ff5a3a;letter-spacing:.12em;box-shadow:0 0 16px #ff1a00aa}
+button:active{opacity:.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.r{background:#0a0000;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left}
+.r b{font-size:18px;font-style:italic}
+.r.sel{border-color:var(--ac2);background:linear-gradient(160deg,#4a0500,#1a0000);box-shadow:0 0 14px #ff4a0099}
+.r span{display:block;font-size:12px;color:var(--mut)}
+.t{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-family:monospace;font-size:13px}
+pre{background:#080000;border:1px solid #3a0707;border-radius:12px;padding:10px;font-size:12px;white-space:pre-wrap;margin:0;max-height:160px;overflow:auto;color:#ffb8a0}
+#modal{display:none;position:fixed;inset:0;background:#000d;padding:14px;z-index:5}#modal .card{max-height:90vh;overflow:auto}
+.a{padding:9px 0;border-top:1px solid var(--line);font-family:monospace;font-size:13px}
+.foot{text-align:center;font-size:11px;color:var(--mut);margin-top:18px}
+</style></head><body>
+<div class="flames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<div class="hero">
+<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 46C10 30 8 14 14 4c10 8 20 20 26 34z" fill="#e01000" stroke="#ff6a00" stroke-width="2"/>
+<path d="M98 46c12-16 14-32 8-42-10 8-20 20-26 34z" fill="#e01000" stroke="#ff6a00" stroke-width="2"/>
+<ellipse cx="60" cy="64" rx="38" ry="38" fill="#a00000" stroke="#ff3b1a" stroke-width="3"/>
+<path d="M30 54l22 10-22 6zM90 54L68 64l22 6z" fill="#ffe600" stroke="#000" stroke-width="2"/>
+<circle cx="45" cy="64" r="3" fill="#000"/><circle cx="75" cy="64" r="3" fill="#000"/>
+<path d="M36 82c8 12 40 12 48 0-10 6-38 6-48 0z" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M44 86l3 7 3-6zM70 86l3 6 3-7z" fill="#fff"/>
+</svg>
+<h1>Winzz Stretch</h1><small>😈 Stretch resolution dari neraka · KernelSU Next</small>
+</div>
+
+<div class="card"><h2>Device</h2><pre id="info">memuat...</pre>
+<div class="row" style="margin-top:8px"><button onclick="refresh()">Refresh</button><button onclick="run('reset').then(refresh)">Reset wm size</button></div></div>
+
+<div class="card"><h2>Add target</h2>
+<div class="row"><input id="pkg" placeholder="com.package.name" autocapitalize="none"><button onclick="detect()">Detect</button><button onclick="openApps()">Apps</button></div>
+<div class="grid" id="grid"></div>
+<div class="row"><button class="p" onclick="inject()">INJECT</button><button onclick="clearSel()">Clear</button></div>
+<p class="mut" style="font-size:12px;margin:10px 0 0">INJECT menyimpan target dan force-stop game; buka ulang game agar berlaku. Rasio dibaca saat proses game dimulai, bukan saat berjalan. Gambar diregangkan penuh layar (gepeng) tanpa bar hitam dan tanpa mengubah ukuran layar sistem. DEFAULT = tanpa stretch.</p></div>
+
+<div class="card"><h2>Targets <span id="cnt"></span></h2><div id="targets"></div></div>
+<div class="card"><h2>Module log</h2><pre id="log"></pre><div class="row" style="margin-top:8px"><button onclick="refresh()">Refresh</button></div></div>
+
+<div id="modal"><div class="card"><div class="row"><input id="q" placeholder="cari app..." oninput="renderApps()"><button onclick="modal.style.display='none'">Tutup</button></div><div id="apps"></div></div></div>
+
+<script>
+const MOD='/data/adb/modules/winzz_stretch/kstretch.sh';
+const RATIOS=[['2:1',2,1],['16:9',16,9],['16:10',16,10],['3:2',3,2],['4:3',4,3],['5:4',5,4],['10:9',10,9],['1:1',1,1],['default',0,0]];
+let sel=null,nat=[2400,1080],apps=[];
+function sh(cmd){return new Promise(res=>{
+  if(typeof ksu==='undefined'){res('(buka lewat KernelSU Next WebUI)');return}
+  const cb='cb_'+Math.random().toString(36).slice(2);
+  window[cb]=(e,o,er)=>{delete window[cb];res((o||'')+(er||''))};
+  ksu.exec(cmd,'{}',cb)})}
+const shq=v=>"'"+String(v).replace(/'/g,"'\\''")+"'";
+const run=(...a)=>sh('sh '+shq(MOD)+' '+a.map(shq).join(' ')).then(s=>s.trim());
+function drawGrid(){
+  const L=Math.max(...nat),S=Math.min(...nat);
+  grid.innerHTML=RATIOS.map(([n,a,b])=>{
+    const l=b?Math.min(L,Math.floor(S*a/b)):L,x=(l/L).toFixed(3);
+    return `<button class="r ${sel===n?'sel':''}" onclick="sel='${n}';drawGrid()"><b>${n.toUpperCase()}</b><span>${l}×${S} · X×${x}</span></button>`}).join('')}
+async function refresh(){
+  const i=await run('info');info.textContent=i;
+  const m=i.match(/native=(\d+)x(\d+)/);if(m)nat=[+m[1],+m[2]];drawGrid();
+  const t=(await run('list')).split('\n').filter(Boolean);cnt.textContent=t.length+' targets';
+  targets.innerHTML=t.length?t.map(l=>{const[p,r]=l.split(' ');const safe=p.replace(/[^A-Za-z0-9_.]/g,'');return `<div class="t"><span>${safe}<br><small>${r}</small></span><button onclick="del('${safe}')">Hapus</button></div>`}).join(''):'<span class="mut">Belum ada target.</span>';
+  log.textContent=await run('log')||'(kosong)'}
+async function detect(){const p=await run('fg');if(p)pkg.value=p}
+async function inject(){const p=pkg.value.trim();if(!p||!sel)return alert('Isi package dan pilih rasio');
+  await run('set',p,sel);await refresh()}
+async function del(p){await run('del',p);refresh()}
+function clearSel(){sel=null;pkg.value='';drawGrid()}
+async function openApps(){modal.style.display='block';if(!apps.length)apps=(await run('apps')).split('\n').filter(Boolean);renderApps()}
+function renderApps(){const q=document.getElementById('q').value.toLowerCase();
+  document.getElementById('apps').innerHTML=apps.filter(a=>a.toLowerCase().includes(q)).map(a=>{const safe=a.replace(/[^A-Za-z0-9_.]/g,'');return `<div class="a" data-pkg="${safe}">${safe}</div>`}).join('');document.getElementById('apps').querySelectorAll('[data-pkg]').forEach(el=>el.addEventListener('click',()=>{pkg.value=el.dataset.pkg;modal.style.display='none'}))}
+refresh();
+</script><div class="foot">WINZZ STRETCH · ABANDON ALL BLACK BARS 🔥</div></div></body></html>

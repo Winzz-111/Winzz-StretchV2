@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18)
+project(winzz_stretch CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(winzz_stretch SHARED main.cpp)
+target_link_libraries(winzz_stretch android log)
